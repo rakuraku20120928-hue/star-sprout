@@ -1,0 +1,668 @@
+<!-- ... existing code ... -->
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      touch-action: manipulation;
+    }
+
+    body.mode-portal {
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: block;
+    }
+
+    body.mode-game {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== 官方遊戲網站樣式 ==================== */
+    #official-portal {
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(52, 211, 153, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(192, 132, 252, 0.15), transparent 42%),
+        linear-gradient(180deg, #0f1224 0%, #151933 50%, #0d1020 100%);
+      padding-bottom: calc(40px + var(--sab));
+    }
+
+    .portal-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 18, 36, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border-main);
+      padding: calc(10px + var(--sat)) 16px 10px 16px;
+    }
+
+    .portal-nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .portal-links {
+      display: none;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 720px) {
+      .portal-links { display: flex; }
+    }
+
+    .portal-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .portal-links a:hover {
+      color: var(--emerald);
+    }
+
+    .portal-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hero-section {
+      padding: 36px 0 28px 0;
+      text-align: center;
+    }
+
+    .hero-stage {
+      margin: 22px auto;
+      max-width: 560px;
+      background: linear-gradient(180deg, rgba(30, 36, 66, 0.9), rgba(17, 20, 38, 0.95));
+      border: 2px solid #3b467a;
+      border-radius: 22px;
+      padding: 18px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-mascot-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .section-block {
+      margin-top: 38px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .feature-card {
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .portal-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .portal-showcase-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .boss-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .boss-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .boss-card {
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guide-news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .guide-news-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    #game-app {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* ======================================================== */
+<!-- ... existing code ... -->
+</head>
+<body class="mode-portal">
+
+  <!-- ==================== 1. 官方遊戲入口網站 ==================== -->
+  <div id="official-portal">
+    <!-- 官網頂部導覽列 -->
+    <nav class="portal-nav">
+      <div class="portal-nav-inner">
+        <div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#10b981,#0284c7);border:2px solid #a7f3d0;display:flex;align-items:center;justify-content:center;font-size:20px;">🌱</div>
+          <div>
+            <div style="font-size:15px;font-weight:900;color:#fff;letter-spacing:0.5px;">星芽冒險團</div>
+            <div style="font-size:9px;font-weight:800;color:#6ee7b7;">STAR SPROUT ADVENTURE</div>
+          </div>
+        </div>
+
+        <div class="portal-links">
+          <a href="#sec-features">遊戲特色</a>
+          <a href="#sec-heroes">夥伴圖鑑</a>
+          <a href="#sec-bosses">首領情報</a>
+          <a href="#sec-guide">操作與公告</a>
+        </div>
+
+        <button onclick="enterGameApp(false)" class="pixel-btn" style="padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#34d399,#06b6d4);color:#052e16;font-size:13px;font-weight:900;border:2px solid #a7f3d0;">
+          ⚔️ 立即開始遊玩
+        </button>
+      </div>
+    </nav>
+
+    <div class="portal-container">
+      <!-- 主視覺 Hero 區塊 -->
+      <section class="hero-section">
+        <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.45);color:#6ee7b7;font-size:11px;font-weight:900;">
+          <span>✨ 官方網頁版正式上線</span>
+          <span>・</span>
+          <span>免下載即開即玩</span>
+        </div>
+
+        <h1 style="margin:14px 0 8px 0;font-size:30px;line-height:1.25;font-weight:900;color:#fff;">
+          集結 <span style="color:#fcd34d;">500 隻</span> 原創星芽夥伴<br />
+          挑戰 15 分鐘深遠之洞！
+        </h1>
+        <p style="margin:0 auto;max-width:560px;font-size:14px;line-height:1.6;color:#cbd5e1;">
+          融合「Q 版像素角色收集养成」與「2D 俯視角生存 Roguelike 彈幕戰鬥」。自由切換四大專屬招式、探索五大奇幻生態地圖、勇闖時空之門征服巨型首領！
+        </p>
+
+        <!-- 動態像素主角展示舞台 -->
+        <div class="hero-stage" id="portal-hero-stage"></div>
+
+        <!-- 玩家本機存檔進度速覽條 -->
+        <div style="display:inline-flex;align-items:center;gap:12px;background:#161b33;border:1px solid #334155;padding:7px 14px;border-radius:12px;font-size:12px;color:#cbd5e1;flex-wrap:wrap;justify-content:center;">
+          <span>👤 冒險家：<strong id="portal-acc-name" style="color:#6ee7b7;">訪客冒險家</strong></span>
+          <span>📖 已收集圖鑑：<strong id="portal-dex-count" style="color:#fcd34d;">1 / 500</strong></span>
+          <span>⏱️ 最長生存：<strong id="portal-best-time" style="color:#7dd3fc;">00:00</strong></span>
+        </div>
+
+        <!-- 雙啟動按鈕 -->
+        <div class="hero-cta-group">
+          <button onclick="enterGameApp(false)" class="pixel-btn" style="padding:14px 26px;border-radius:16px;background:linear-gradient(90deg,#10b981,#14b8a6,#06b6d4);color:#052e16;font-size:16px;font-weight:900;border:2px solid #a7f3d0;">
+            🎮 進入遊戲大廳（抽卡 / 養成 / 冒險）
+          </button>
+          <button onclick="enterGameApp(true)" class="pixel-btn" style="padding:14px 22px;border-radius:16px;background:linear-gradient(180deg,#fbbf24,#ea580c);color:#0f172a;font-size:15px;font-weight:900;border:2px solid #fef08a;">
+            ⚡ 直接出戰體驗
+          </button>
+        </div>
+      </section>
+
+      <!-- 四大核心特色 -->
+      <section id="sec-features" class="section-block">
+        <div class="section-header">
+          <span class="section-tag">GAME FEATURES</span>
+          <h2 class="section-title">四大核心遊戲特色</h2>
+        </div>
+
+        <div class="feature-grid">
+          <div class="pixel-box feature-card">
+            <div style="font-size:30px;flex-shrink:0;">🐾</div>
+            <div>
+              <div style="font-size:15px;font-weight:900;color:#fcd34d;">500 隻不重複原創像素夥伴</div>
+              <p style="margin:4px 0 0 0;font-size:12px;line-height:1.5;color:#cbd5e1;">
+                由程序化像素引擎打造五種體型（精靈、史萊姆、水母、幽靈、小獸）、七種頭飾與五種背翼組合，從普通到神話共五階稀有度等你收服。
+              </p>
+            </div>
+          </div>
+
+          <div class="pixel-box feature-card">
+            <div style="font-size:30px;flex-shrink:0;">⚡</div>
+            <div>
+              <div style="font-size:15px;font-weight:900;color:#7dd3fc;">四大專屬招式即時切換</div>
+              <p style="margin:4px 0 0 0;font-size:12px;line-height:1.5;color:#cbd5e1;">
+                每隻星芽皆配備 4 種不同彈幕招式（星光連彈、扇形葉刃、元素新星、貫穿光矢、星隕轟炸等），支援一鍵手動切換或 AUTO 自動輪替。
+              </p>
+            </div>
+          </div>
+
+          <div class="pixel-box feature-card">
+            <div style="font-size:30px;flex-shrink:0;">🌀</div>
+            <div>
+              <div style="font-size:15px;font-weight:900;color:#d8b4fe;">3m / 6m / 15m 多階段首領戰</div>
+              <p style="margin:4px 0 0 0;font-size:12px;line-height:1.5;color:#cbd5e1;">
+                每 3 分鐘迎戰地圖專屬守護巨像；6 與 12 分鐘開啟「時空之門」進入異空間挑戰中 Boss；撐過 15 分鐘直面「深遠之洞」最終混沌魔眼！
+              </p>
+            </div>
+          </div>
+
+          <div class="pixel-box feature-card">
+            <div style="font-size:30px;flex-shrink:0;">💾</div>
+            <div>
+              <div style="font-size:15px;font-weight:900;color:#6ee7b7;">多帳號存檔與安全備份碼</div>
+              <p style="margin:4px 0 0 0;font-size:12px;line-height:1.5;color:#cbd5e1;">
+                支援本機建立多個冒險家帳號並自動保存圖鑑與角色等級（最高 Lv.50），亦可一鍵匯出 Base64 存檔代碼跨裝置還原進度。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 夥伴圖鑑預覽牆 -->
+      <section id="sec-heroes" class="section-block">
+        <div class="section-header">
+          <span class="section-tag">CHARACTER SHOWCASE</span>
+          <h2 class="section-title">星芽夥伴圖鑑預覽</h2>
+          <p style="margin:6px 0 0 0;font-size:12px;color:#94a3b8;">點擊下方稀有度頁籤，搶先預覽各階級代表夥伴與專屬四招式</p>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          <button onclick="renderPortalShowcase('featured')" id="showcase-btn-featured" class="pixel-btn" style="padding:6px 12px;border-radius:10px;background:#fbbf24;color:#0f172a;font-size:12px;font-weight:900;">✨ 精選明星</button>
+          <button onclick="renderPortalShowcase('mythic')" id="showcase-btn-mythic" class="pixel-btn" style="padding:6px 12px;border-radius:10px;background:#1e293b;color:#fda4af;font-size:12px;font-weight:800;">👑 神話 (3%)</button>
+          <button onclick="renderPortalShowcase('epic')" id="showcase-btn-epic" class="pixel-btn" style="padding:6px 12px;border-radius:10px;background:#1e293b;color:#fcd34d;font-size:12px;font-weight:800;">🌟 史詩 (7%)</button>
+          <button onclick="renderPortalShowcase('sr')" id="showcase-btn-sr" class="pixel-btn" style="padding:6px 12px;border-radius:10px;background:#1e293b;color:#d8b4fe;font-size:12px;font-weight:800;">💎 超稀有 (15%)</button>
+        </div>
+
+        <div id="portal-showcase-grid" class="portal-showcase-grid"></div>
+      </section>
+
+      <!-- 首領情報檔案館 -->
+      <section id="sec-bosses" class="section-block">
+        <div class="section-header">
+          <span class="section-tag">BOSS BESTIARY</span>
+          <h2 class="section-title">首領情報檔案館</h2>
+          <p style="margin:6px 0 0 0;font-size:12px;color:#94a3b8;">五大生態區域與異空間次元首領全紀錄（48×48 高精細像素繪製）</p>
+        </div>
+
+        <div id="portal-boss-grid" class="boss-grid"></div>
+      </section>
+
+      <!-- 操作指南與更新公告 -->
+      <section id="sec-guide" class="section-block">
+        <div class="guide-news-grid">
+          <!-- 操作說明 -->
+          <div class="pixel-box" style="padding:16px;">
+            <div style="font-size:16px;font-weight:900;color:#7dd3fc;margin-bottom:10px;">🕹️ 冒險操作與秘寶指南</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:1.5;color:#cbd5e1;">
+              <div style="background:#111529;padding:8px 10px;border-radius:10px;border:1px solid #2e365f;">
+                <strong style="color:#6ee7b7;">📱 手機觸控操作：</strong>在戰鬥畫面左側按住並滑動，即可喚出單手虛擬搖桿靈活走位；右下角點擊可切換 4 種招式。
+              </div>
+              <div style="background:#111529;padding:8px 10px;border-radius:10px;border:1px solid #2e365f;">
+                <strong style="color:#fcd34d;">💻 電腦鍵盤操作：</strong>使用 <code style="background:#1e293b;padding:1px 5px;border-radius:4px;">W A S D</code> 或 <code style="background:#1e293b;padding:1px 5px;border-radius:4px;">方向鍵</code> 移動，角色將自動鎖定最近敵人發動攻擊。
+              </div>
+              <div style="background:#111529;padding:8px 10px;border-radius:10px;border:1px solid #2e365f;">
+                <strong style="color:#fda4af;">📦 秘寶箱與快速測試：</strong>靠近地圖寶箱停留 <strong>3 秒</strong> 即可開啟；戰鬥中按右上角「暫停」可使用時間快轉快速體驗首領戰。
+              </div>
+            </div>
+          </div>
+
+          <!-- 更新公告 -->
+          <div class="pixel-box" style="padding:16px;">
+            <div style="font-size:16px;font-weight:900;color:#fcd34d;margin-bottom:10px;">📢 官方最新更新公告</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#cbd5e1;">
+              <div style="background:#111529;padding:9px 10px;border-radius:10px;border-left:3px solid #34d399;">
+                <div style="display:flex;justify-content:space-between;font-weight:900;">
+                  <span style="color:#6ee7b7;">【版本 v3.0】官方網站整合版上線</span>
+                  <span style="font-size:10px;color:#94a3b8;">NEW</span>
+                </div>
+                <p style="margin:4px 0 0 0;font-size:11px;color:#94a3b8;">新增完整官方入口網站、首領情報檔案館與一鍵無縫進入遊戲大廳功能，零外部依賴載入更流暢。</p>
+              </div>
+              <div style="background:#111529;padding:9px 10px;border-radius:10px;border-left:3px solid #c084fc;">
+                <div style="display:flex;justify-content:space-between;font-weight:900;">
+                  <span style="color:#d8b4fe;">【美術升級】8 大專屬像素 Boss 實裝</span>
+                  <span style="font-size:10px;color:#94a3b8;">UPDATE</span>
+                </div>
+                <p style="margin:4px 0 0 0;font-size:11px;color:#94a3b8;">遠古樹妖巨像、劇毒孢子菇王、黑曜熔岩炎魔、極光冰霜巨龍、黃金聖甲蟲王與深遠混沌魔眼全面實裝。</p>
+              </div>
+              <div style="background:#111529;padding:9px 10px;border-radius:10px;border-left:3px solid #38bdf8;">
+                <div style="display:flex;justify-content:space-between;font-weight:900;">
+                  <span style="color:#7dd3fc;">【招募活動】新手登入即贈 15 張招募券</span>
+                  <span style="font-size:10px;color:#94a3b8;">EVENT</span>
+                </div>
+                <p style="margin:4px 0 0 0;font-size:11px;color:#94a3b8;">建立新冒險家帳號立即獲得 500 金幣與 15 張招募券，重複夥伴自動轉換為養成金幣！</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 官網頁尾 -->
+      <footer style="margin-top:42px;padding-top:20px;border-top:1px solid #2e365f;text-align:center;">
+        <button onclick="enterGameApp(false)" class="pixel-btn" style="padding:12px 28px;border-radius:14px;background:linear-gradient(90deg,#34d399,#06b6d4);color:#052e16;font-size:15px;font-weight:900;margin-bottom:14px;">
+          🚀 立即啟動《星芽冒險團》
+        </button>
+        <div style="font-size:11px;color:#64748b;">
+          © 2026 星芽冒險團 Star Sprout Adventure Official Site. All Rights Reserved.
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 完整可玩遊戲大廳與戰鬥本體 ==================== -->
+  <div id="game-app" class="hidden">
+    <!-- 頂部狀態列 -->
+    <header id="top-bar">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button onclick="returnToPortal()" class="icon-circle-btn" style="width:auto;border-radius:10px;padding:0 8px;font-size:11px;font-weight:900;background:#252d52;border-color:#6ee7b7;color:#6ee7b7;" title="返回官方網站">
+          🏠 官網
+        </button>
+        <button onclick="openAccountModal()" class="account-chip" title="帳號與存檔">
+          <span style="font-size:15px;">🌱</span>
+          <div style="text-align:left;">
+            <div id="header-username" style="font-size:11px;font-weight:900;color:#6ee7b7;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">訪客冒險家</div>
+            <div style="font-size:9px;color:#94a3b8;font-weight:700;">圖鑑 <span id="top-dex-count" style="color:#fcd34d;">1</span>/500</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="res-group">
+        <div class="res-pill coin">
+          <span>🪙</span>
+          <span id="top-coins">500</span>
+        </div>
+        <div class="res-pill ticket">
+          <span>🎫</span>
+          <span id="top-tickets">15</span>
+        </div>
+        <button id="btn-sound" onclick="toggleSound()" class="icon-circle-btn" title="音效開關">🔊</button>
+        <button onclick="openAccountModal()" class="icon-circle-btn" style="border-color:rgba(251,191,36,0.6);" title="帳號與存檔">👤</button>
+      </div>
+    </header>
+
+    <!-- 主內容切換區 (五大分頁) -->
+    <main id="main-views">
+<!-- ... existing code ... -->
+    <!-- 5. 500 隻角色圖鑑分頁 (預設隱藏) -->
+    <section id="view-dex" class="tab-view-flex hidden">
+      <div class="sub-toolbar" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;font-weight:900;color:#fcd34d;">📖 星芽全圖鑑 (<span id="dex-progress-text">1/500</span>)</span>
+          <select id="dex-filter-rarity" onchange="dexPage=0; renderDexGrid()" class="dark-select">
+            <option value="ALL">全部 (500)</option>
+            <option value="common">普通 (#001-#200)</option>
+            <option value="rare">稀有 (#201-#375)</option>
+            <option value="sr">超稀有 (#376-#450)</option>
+            <option value="epic">史詩 (#451-#485)</option>
+            <option value="mythic">神話 (#486-#500)</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#111528;padding:6px 10px;border-radius:10px;border:1px solid #334155;font-size:12px;">
+          <button onclick="changeDexPage(-1)" style="padding:4px 10px;border-radius:6px;background:#334155;color:#fff;border:none;font-weight:800;cursor:pointer;">◀ 上一頁</button>
+          <span id="dex-page-info" style="font-weight:800;color:#cbd5e1;">第 1 / 10 頁</span>
+          <button onclick="changeDexPage(1)" style="padding:4px 10px;border-radius:6px;background:#334155;color:#fff;border:none;font-weight:800;cursor:pointer;">下一頁 ▶</button>
+        </div>
+      </div>
+      <div id="dex-grid" class="dex-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- 底部五分頁導覽列 -->
+  <nav id="bottom-nav">
+    <button onclick="switchTab('adventure')" data-tab="adventure" class="nav-btn active">
+      <span style="font-size:18px;line-height:1;">⚔️</span>
+      <span style="margin-top:3px;">冒險</span>
+    </button>
+    <button onclick="switchTab('gacha')" data-tab="gacha" class="nav-btn">
+      <span style="font-size:18px;line-height:1;">✨</span>
+      <span style="margin-top:3px;">招募</span>
+    </button>
+    <button onclick="switchTab('characters')" data-tab="characters" class="nav-btn">
+      <span style="font-size:18px;line-height:1;">🐾</span>
+      <span style="margin-top:3px;">角色</span>
+    </button>
+    <button onclick="switchTab('quests')" data-tab="quests" class="nav-btn">
+      <span style="font-size:18px;line-height:1;">📋</span>
+      <span style="margin-top:3px;">任務</span>
+      <span id="quest-badge" class="nav-dot hidden"></span>
+    </button>
+    <button onclick="switchTab('dex')" data-tab="dex" class="nav-btn">
+      <span style="font-size:18px;line-height:1;">📖</span>
+      <span style="margin-top:3px;">圖鑑</span>
+    </button>
+  </nav>
+  </div>
+  <!-- ==================== 結束：遊戲大廳外殼 (#game-app) ==================== -->
+<!-- ... existing code ... -->
+    function updateTopBar() {
+      document.getElementById('header-username').textContent = currentUsername;
+      document.getElementById('top-coins').textContent = gameState.coins.toLocaleString();
+      document.getElementById('top-tickets').textContent = gameState.tickets.toLocaleString();
+      document.getElementById('top-dex-count').textContent = Object.keys(gameState.owned).length;
+      updatePortalStats();
+    }
+
+    /*************************************************************************
+     * 4.5 官方遊戲網站入口渲染與切換控制
+     *************************************************************************/
+    function enterGameApp(autoStartBattle = false) {
+      SoundFX.init();
+      document.body.className = 'mode-game';
+      document.getElementById('official-portal').classList.add('hidden');
+      document.getElementById('game-app').classList.remove('hidden');
+      updateTopBar();
+      switchTab('adventure');
+      if (autoStartBattle) {
+        startAdventure();
+      }
+    }
+
+    function returnToPortal() {
+      if (Battle.running) {
+        Battle.running = false;
+        cancelAnimationFrame(Battle.rafId);
+        document.getElementById('battle-screen').classList.add('hidden');
+      }
+      document.body.className = 'mode-portal';
+      document.getElementById('game-app').classList.add('hidden');
+      document.getElementById('official-portal').classList.remove('hidden');
+      updatePortalStats();
+    }
+
+    function updatePortalStats() {
+      const nameEl = document.getElementById('portal-acc-name');
+      if (!nameEl) return;
+      nameEl.textContent = currentUsername;
+      document.getElementById('portal-dex-count').textContent = `${Object.keys(gameState.owned).length} / 500`;
+      const bt = gameState.stats.bestTime || 0;
+      document.getElementById('portal-best-time').textContent =
+        `${String(Math.floor(bt / 60)).padStart(2, '0')}:${String(Math.floor(bt % 60)).padStart(2, '0')}`;
+    }
+
+    function initOfficialPortal() {
+      // 1. 渲染 Hero 舞台上的 5 隻明星夥伴
+      const heroIds = [1, 2, 3, 486, 500];
+      const stage = document.getElementById('portal-hero-stage');
+      stage.innerHTML = heroIds.map((id, idx) => {
+        const c = CHARACTERS[id - 1];
+        const rCfg = RARITY_CONFIG[c.rarity];
+        const isCenter = id === 486 || id === 1;
+        const size = isCenter ? 76 : 62;
+        return `
+          <div class="hero-mascot-card">
+            <div class="hero-avatar-box ${rCfg.frameClass}" style="width:${size}px;height:${size}px;">
+              <canvas id="portal-hero-${id}" width="64" height="64" style="width:${size - 10}px;height:${size - 10}px;" class="pixel-canvas animate-float"></canvas>
+            </div>
+            <span class="${rCfg.badgeClass}" style="font-size:9px;font-weight:900;padding:1px 6px;border-radius:4px;">${c.name}</span>
+          </div>
+        `;
+      }).join('');
+      heroIds.forEach(id => {
+        drawCharToCanvas(document.getElementById(`portal-hero-${id}`), CHARACTERS[id - 1], true);
+      });
+
+      // 2. 渲染精選角色展示牆
+      renderPortalShowcase('featured');
+
+      // 3. 渲染 8 隻專屬 Boss 情報檔案館
+      const bossEntries = [
+        { visual: 'treant',       name: '遠古樹妖巨像',           tag: '3m 草地首領',   desc: '青翠草地的守護巨樹，釋放扇形自然棘刺彈幕。',         color: '#4ade80' },
+        { visual: 'shroomKing',   name: '劇毒孢子菇王',           tag: '3m 森林首領',   desc: '散播螢光孢子毒霧，擅長中距離三連毒彈齊射。',         color: '#f472b6' },
+        { visual: 'lavaDemon',    name: '黑曜熔岩炎魔',           tag: '3m 火山首領',   desc: '熔岩鎧甲巨人，週期性噴發高熱烈焰火球。',             color: '#fb923c' },
+        { visual: 'iceDragon',    name: '極光冰霜巨龍',           tag: '3m 雪原首領',   desc: '展翼翱翔的冰晶古龍，發射高速寒冰吐息彈幕。',         color: '#38bdf8' },
+        { visual: 'scarabKing',   name: '黃金聖甲蟲王',           tag: '3m 沙漠首領',   desc: '守護遺跡的黃金甲蟲，擁有高防禦與太陽光束連射。',     color: '#fbbf24' },
+        { visual: 'chronoArchon', name: '時空虛空執政官',         tag: '6m 時空之門',   desc: '掌控次元裂縫的執政官，交替施放 8 向環彈與追蹤彈。',   color: '#c084fc' },
+        { visual: 'astralMecha',  name: '星界雙子機甲獸',         tag: '12m 時空之門',  desc: '配備雙翼浮游砲台的古代兵器，彈幕密度極高。',         color: '#38bdf8' },
+        { visual: 'chaosEye',     name: '深遠混沌之眼·克蘇魯星獸', tag: '15m 最終首領',  desc: '深遠之洞的終極支配者，施放 10 方向旋轉星雲彈幕！',   color: '#f43f5e' }
+      ];
+
+      const bossGrid = document.getElementById('portal-boss-grid');
+      bossGrid.innerHTML = bossEntries.map((b, idx) => `
+        <div class="pixel-box boss-card">
+          <div style="width:74px;height:74px;border-radius:14px;background:#111426;border:2px solid ${b.color};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <canvas id="portal-boss-${idx}" width="64" height="64" style="width:62px;height:62px;" class="pixel-canvas"></canvas>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:10px;font-weight:900;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,0.1);color:${b.color};">${b.tag}</span>
+            </div>
+            <div style="font-size:14px;font-weight:900;color:#fff;margin-top:4px;">${b.name}</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;line-height:1.4;">${b.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      bossEntries.forEach((b, idx) => {
+        const cvs = document.getElementById(`portal-boss-${idx}`);
+        const ctx = cvs.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(getBossSprite(b.visual), 2, 2, 60, 60);
+      });
+
+      updatePortalStats();
+    }
+
+    function renderPortalShowcase(category) {
+      ['featured', 'mythic', 'epic', 'sr'].forEach(cat => {
+        const btn = document.getElementById(`showcase-btn-${cat}`);
+        if (!btn) return;
+        if (cat === category) {
+          btn.style.background = '#fbbf24';
+          btn.style.color = '#0f172a';
+        } else {
+          btn.style.background = '#1e293b';
+          btn.style.color = cat === 'mythic' ? '#fda4af' : (cat === 'epic' ? '#fcd34d' : '#d8b4fe');
+        }
+      });
+
+      let list = [];
+      if (category === 'featured') {
+        list = [1, 2, 3, 4, 5, 451, 486, 500].map(id => CHARACTERS[id - 1]);
+      } else {
+        list = CHARACTERS.filter(c => c.rarity === category).slice(0, 8);
+      }
+
+      const grid = document.getElementById('portal-showcase-grid');
+      grid.innerHTML = list.map(c => {
+        const rCfg = RARITY_CONFIG[c.rarity];
+        return `
+          <div class="pixel-box" style="padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-size:9px;font-weight:800;color:#94a3b8;">${c.code}</span>
+              <span class="${rCfg.badgeClass}" style="font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;">${rCfg.label}</span>
+            </div>
+            <div class="hero-avatar-box ${rCfg.frameClass}" style="width:62px;height:62px;margin:2px 0;">
+              <canvas id="showcase-c-${c.id}" width="48" height="48" style="width:48px;height:48px;" class="pixel-canvas"></canvas>
+            </div>
+            <div style="font-size:12px;font-weight:900;color:#fff;margin-top:4px;">${c.name}</div>
+            <div style="font-size:10px;color:#6ee7b7;font-weight:700;">${c.element.icon} ${c.element.name}</div>
+            <div style="font-size:9px;color:#94a3b8;margin-top:4px;line-height:1.3;">
+              招式：${c.skills.map(s => s.name).join('・')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.forEach(c => {
+        drawCharToCanvas(document.getElementById(`showcase-c-${c.id}`), c, false);
+      });
+    }
+<!-- ... existing code ... -->
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAccountsDB();
+      initOfficialPortal();
+      updateTopBar();
+      updateQuestBadge();
+      switchTab('adventure');
+    });
+  </script>
+</body>
+</html>
